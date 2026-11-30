@@ -358,8 +358,16 @@ class DpsXmlBuilder
                 $documentos = $this->dom->createElement('documentos');
                 foreach ($data->deducaoReducao->documentos as $docData) {
                     $doc = $this->dom->createElement('docDedRed');
-                    $this->appendElement($doc, 'chNFSe', $docData->chaveNfse);
-                    $this->appendElement($doc, 'chNFe', $docData->chaveNfe);
+                    if ($docData->codigoMunicipioNfseMunicipal) {
+                        $nfseMun = $this->dom->createElement('NFSeMun');
+                        $this->appendElement($nfseMun, 'cMunNFSeMun', $docData->codigoMunicipioNfseMunicipal);
+                        $this->appendElement($nfseMun, 'nNFSeMun', $docData->numeroNfseMunicipal);
+                        $this->appendElement($nfseMun, 'cVerifNFSeMun', $docData->codigoVerificacaoNfseMunicipal);
+                        $doc->appendChild($nfseMun);
+                    } else {
+                        $this->appendElement($doc, 'chNFSe', $docData->chaveNfse);
+                        $this->appendElement($doc, 'chNFe', $docData->chaveNfe);
+                    }
                     $this->appendElement($doc, 'tpDedRed', $docData->tipoDeducaoReducao);
                     $this->appendElement($doc, 'xDescOutDed', $docData->descricaoOutrasDeducoes);
                     $this->appendElement($doc, 'dtEmiDoc', $docData->dataEmissaoDocumento);

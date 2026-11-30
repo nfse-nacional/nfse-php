@@ -23,6 +23,24 @@ class DocumentoDeducaoData extends Dto
     public ?string $chaveNfe = null;
 
     /**
+     * Número da NF ou NFS não eletrônica, com 7 dígitos.
+     */
+    #[MapFrom('NFNFS.nNFS')]
+    public ?string $numeroNfNfs = null;
+
+    /**
+     * Modelo da NF ou NFS não eletrônica, com 15 dígitos.
+     */
+    #[MapFrom('NFNFS.modNFS')]
+    public ?string $modeloNfNfs = null;
+
+    /**
+     * Série da NF ou NFS não eletrônica.
+     */
+    #[MapFrom('NFNFS.serieNFS')]
+    public ?string $serieNfNfs = null;
+
+    /**
      * Tipo de dedução/redução.
      */
     #[MapFrom('tpDedRed'), CastWith(EnumCaster::class, enumType: TipoDeducaoReducao::class)]

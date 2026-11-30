@@ -10,6 +10,24 @@ use Spatie\DataTransferObject\Attributes\MapFrom;
 class ImovelData extends Dto
 {
     /**
+     * Inscrição imobiliária fiscal. Pacote 20260209.
+     */
+    #[MapFrom('inscImobFisc')]
+    public ?string $inscricaoImobiliariaFiscal = null;
+
+    /**
+     * Código do Cadastro Imobiliário Brasileiro. Pacote 20260209.
+     */
+    #[MapFrom('cCIB')]
+    public ?string $codigoCib = null;
+
+    /**
+     * Endereço do imóvel. Pacote 20260209.
+     */
+    #[MapFrom('end')]
+    public ?EnderecoData $endereco = null;
+
+    /**
      * Código do município do imóvel (tabela do IBGE).
      */
     #[MapFrom('cMun')]

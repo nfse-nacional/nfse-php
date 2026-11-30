@@ -674,6 +674,17 @@ class DpsXmlBuilder
     private function buildImovel(ImovelData $data): DOMElement
     {
         $imovel = $this->dom->createElement('imovel');
+        if ($this->schema === '20260209') {
+            $this->appendElement($imovel, 'inscImobFisc', $data->inscricaoImobiliariaFiscal);
+            if ($data->codigoCib) {
+                $this->appendElement($imovel, 'cCIB', $data->codigoCib);
+            } elseif ($data->endereco) {
+                $this->buildEndereco($imovel, $data->endereco, true);
+            }
+
+            return $imovel;
+        }
+
         $this->appendElement($imovel, 'cMun', $data->codigoMunicipio);
 
         if ($data->locacao) {

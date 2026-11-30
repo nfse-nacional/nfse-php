@@ -83,3 +83,80 @@ it('grava vDedRed e gReeRepRes no pacote 20260209', function () {
         ->and($xml)->not->toContain('<bensMoveis>')
         ->and(validarContraSchema($xml, 'DPS_v1.01.xsd', '20260209'))->toBeTrue();
 });
+
+it('grava o número do documento fiscal na dedução', function () {
+    $xml = xmlDeducao20260209([
+        'nDocFisc' => 'NF-123',
+        'tpDedRed' => '1',
+        'dtEmiDoc' => '2026-02-01',
+        'vDedutivelRedutivel' => 10.00,
+        'vDeducaoReducao' => 10.00,
+    ], '1002');
+
+    expect($xml)->toContain('<nDocFisc>NF-123</nDocFisc>')
+        ->and($xml)->not->toContain('<chNFSe>')
+        ->and($xml)->not->toContain('<chNFe>')
+        ->and($xml)->not->toContain('<nDoc>')
+        ->and(validarContraSchema($xml, 'DPS_v1.01.xsd', '20260209'))->toBeTrue();
+});
+
+it('grava o número do documento não fiscal na dedução', function () {
+    $xml = xmlDeducao20260209([
+        'nDoc' => 'REC-9',
+        'tpDedRed' => '1',
+        'dtEmiDoc' => '2026-02-01',
+        'vDedutivelRedutivel' => 10.00,
+        'vDeducaoReducao' => 10.00,
+    ], '1003');
+
+    expect($xml)->toContain('<docDedRed><nDoc>REC-9</nDoc>')
+        ->and($xml)->not->toContain('<chNFSe>')
+        ->and($xml)->not->toContain('<nDocFisc>')
+        ->and(validarContraSchema($xml, 'DPS_v1.01.xsd', '20260209'))->toBeTrue();
+});
+
+function xmlDeducao20260209(array $documento, string $numero): string
+{
+    $dps = new DpsData([
+        '@attributes' => ['versao' => '1.01'],
+        'infDPS' => [
+            '@attributes' => ['Id' => IdGenerator::generateDpsId('12345678000199', '3550308', '1', $numero)],
+            'tpAmb' => 1,
+            'dhEmi' => '2026-11-26T10:00:00-03:00',
+            'verAplic' => '1.0',
+            'serie' => '1',
+            'nDPS' => $numero,
+            'dCompet' => '2026-11-26',
+            'tpEmit' => 1,
+            'cLocEmi' => '3550308',
+            'prest' => [
+                'CNPJ' => '12345678000199',
+                'regTrib' => ['opSimpNac' => 1, 'regEspTrib' => 0],
+            ],
+            'serv' => [
+                'locPrest' => ['cLocPrestacao' => '3550308'],
+                'cServ' => [
+                    'cTribNac' => '010201',
+                    'xDescServ' => 'Analise de sistemas',
+                    'cNBS' => '115031000',
+                ],
+            ],
+            'valores' => [
+                'vServPrest' => ['vServ' => 100.00],
+                'vDedRed' => ['documentos' => [$documento]],
+                'trib' => [
+                    'tribMun' => ['tribISSQN' => 1, 'tpRetISSQN' => 1],
+                    'totTrib' => ['indTotTrib' => 0],
+                ],
+            ],
+            'IBSCBS' => [
+                'finNFSe' => '0',
+                'cIndOp' => '100301',
+                'indDest' => 0,
+                'valores' => ['trib' => ['CST' => '000', 'cClassTrib' => '000001']],
+            ],
+        ],
+    ]);
+
+    return (new DpsXmlBuilder('20260209'))->build($dps);
+}

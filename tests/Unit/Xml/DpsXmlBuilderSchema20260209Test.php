@@ -115,6 +115,25 @@ it('grava o número do documento não fiscal na dedução', function () {
         ->and(validarContraSchema($xml, 'DPS_v1.01.xsd', '20260209'))->toBeTrue();
 });
 
+it('grava a NFS-e municipal antiga no documento de dedução', function () {
+    $xml = xmlDeducao20260209([
+        'NFSeMun' => [
+            'cMunNFSeMun' => '3550308',
+            'nNFSeMun' => '000000000000123',
+            'cVerifNFSeMun' => 'ABC123',
+        ],
+        'tpDedRed' => '1',
+        'dtEmiDoc' => '2026-02-01',
+        'vDedutivelRedutivel' => 10.00,
+        'vDeducaoReducao' => 10.00,
+    ], '1004');
+
+    expect($xml)->toContain('<NFSeMun><cMunNFSeMun>3550308</cMunNFSeMun><nNFSeMun>000000000000123</nNFSeMun><cVerifNFSeMun>ABC123</cVerifNFSeMun></NFSeMun>')
+        ->and($xml)->not->toContain('<chNFSe>')
+        ->and($xml)->not->toContain('<chNFe>')
+        ->and(validarContraSchema($xml, 'DPS_v1.01.xsd', '20260209'))->toBeTrue();
+});
+
 function xmlDeducao20260209(array $documento, string $numero): string
 {
     $dps = new DpsData([

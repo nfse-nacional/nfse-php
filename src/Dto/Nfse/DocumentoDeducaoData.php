@@ -23,6 +23,24 @@ class DocumentoDeducaoData extends Dto
     public ?string $chaveNfe = null;
 
     /**
+     * Código IBGE do município emissor da NFS-e municipal antiga.
+     */
+    #[MapFrom('NFSeMun.cMunNFSeMun')]
+    public ?string $codigoMunicipioNfseMunicipal = null;
+
+    /**
+     * Número da NFS-e municipal antiga, com 15 dígitos.
+     */
+    #[MapFrom('NFSeMun.nNFSeMun')]
+    public ?string $numeroNfseMunicipal = null;
+
+    /**
+     * Código de verificação da NFS-e municipal antiga.
+     */
+    #[MapFrom('NFSeMun.cVerifNFSeMun')]
+    public ?string $codigoVerificacaoNfseMunicipal = null;
+
+    /**
      * Número do documento fiscal usado na dedução.
      */
     #[MapFrom('nDocFisc')]

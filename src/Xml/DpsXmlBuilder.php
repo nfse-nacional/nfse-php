@@ -364,6 +364,12 @@ class DpsXmlBuilder
                         $this->appendElement($nfseMun, 'nNFSeMun', $docData->numeroNfseMunicipal);
                         $this->appendElement($nfseMun, 'cVerifNFSeMun', $docData->codigoVerificacaoNfseMunicipal);
                         $doc->appendChild($nfseMun);
+                    } elseif ($docData->numeroNfNfs) {
+                        $nfNfs = $this->dom->createElement('NFNFS');
+                        $this->appendElement($nfNfs, 'nNFS', $docData->numeroNfNfs);
+                        $this->appendElement($nfNfs, 'modNFS', $docData->modeloNfNfs);
+                        $this->appendElement($nfNfs, 'serieNFS', $docData->serieNfNfs);
+                        $doc->appendChild($nfNfs);
                     } elseif ($docData->numeroDocumentoFiscal) {
                         $this->appendElement($doc, 'nDocFisc', $docData->numeroDocumentoFiscal);
                     } elseif ($docData->numeroDocumentoNaoFiscal) {

@@ -41,6 +41,24 @@ class DocumentoDeducaoData extends Dto
     public ?string $codigoVerificacaoNfseMunicipal = null;
 
     /**
+     * Número da NF ou NFS não eletrônica, com 7 dígitos.
+     */
+    #[MapFrom('NFNFS.nNFS')]
+    public ?string $numeroNfNfs = null;
+
+    /**
+     * Modelo da NF ou NFS não eletrônica, com 15 dígitos.
+     */
+    #[MapFrom('NFNFS.modNFS')]
+    public ?string $modeloNfNfs = null;
+
+    /**
+     * Série da NF ou NFS não eletrônica.
+     */
+    #[MapFrom('NFNFS.serieNFS')]
+    public ?string $serieNfNfs = null;
+
+    /**
      * Número do documento fiscal usado na dedução.
      */
     #[MapFrom('nDocFisc')]

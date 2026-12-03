@@ -179,3 +179,22 @@ function xmlDeducao20260209(array $documento, string $numero): string
 
     return (new DpsXmlBuilder('20260209'))->build($dps);
 }
+
+it('grava a NF ou NFS não eletrônica no documento de dedução', function () {
+    $xml = xmlDeducao20260209([
+        'NFNFS' => [
+            'nNFS' => '0000123',
+            'modNFS' => '000000000000001',
+            'serieNFS' => 'A1',
+        ],
+        'tpDedRed' => '1',
+        'dtEmiDoc' => '2026-02-01',
+        'vDedutivelRedutivel' => 10.00,
+        'vDeducaoReducao' => 10.00,
+    ], '1005');
+
+    expect($xml)->toContain('<NFNFS><nNFS>0000123</nNFS><modNFS>000000000000001</modNFS><serieNFS>A1</serieNFS></NFNFS>')
+        ->and($xml)->not->toContain('<chNFSe>')
+        ->and($xml)->not->toContain('<chNFe>')
+        ->and(validarContraSchema($xml, 'DPS_v1.01.xsd', '20260209'))->toBeTrue();
+});

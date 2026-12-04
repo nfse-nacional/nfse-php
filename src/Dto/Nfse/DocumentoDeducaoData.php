@@ -59,6 +59,18 @@ class DocumentoDeducaoData extends Dto
     public ?string $serieNfNfs = null;
 
     /**
+     * Número do documento fiscal usado na dedução.
+     */
+    #[MapFrom('nDocFisc')]
+    public ?string $numeroDocumentoFiscal = null;
+
+    /**
+     * Número do documento não fiscal usado na dedução.
+     */
+    #[MapFrom('nDoc')]
+    public ?string $numeroDocumentoNaoFiscal = null;
+
+    /**
      * Tipo de dedução/redução.
      */
     #[MapFrom('tpDedRed'), CastWith(EnumCaster::class, enumType: TipoDeducaoReducao::class)]

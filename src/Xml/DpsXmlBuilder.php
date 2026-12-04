@@ -370,6 +370,10 @@ class DpsXmlBuilder
                         $this->appendElement($nfNfs, 'modNFS', $docData->modeloNfNfs);
                         $this->appendElement($nfNfs, 'serieNFS', $docData->serieNfNfs);
                         $doc->appendChild($nfNfs);
+                    } elseif ($docData->numeroDocumentoFiscal) {
+                        $this->appendElement($doc, 'nDocFisc', $docData->numeroDocumentoFiscal);
+                    } elseif ($docData->numeroDocumentoNaoFiscal) {
+                        $this->appendElement($doc, 'nDoc', $docData->numeroDocumentoNaoFiscal);
                     } else {
                         $this->appendElement($doc, 'chNFSe', $docData->chaveNfse);
                         $this->appendElement($doc, 'chNFe', $docData->chaveNfe);

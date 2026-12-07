@@ -23,6 +23,54 @@ class DocumentoDeducaoData extends Dto
     public ?string $chaveNfe = null;
 
     /**
+     * Código IBGE do município emissor da NFS-e municipal antiga.
+     */
+    #[MapFrom('NFSeMun.cMunNFSeMun')]
+    public ?string $codigoMunicipioNfseMunicipal = null;
+
+    /**
+     * Número da NFS-e municipal antiga, com 15 dígitos.
+     */
+    #[MapFrom('NFSeMun.nNFSeMun')]
+    public ?string $numeroNfseMunicipal = null;
+
+    /**
+     * Código de verificação da NFS-e municipal antiga.
+     */
+    #[MapFrom('NFSeMun.cVerifNFSeMun')]
+    public ?string $codigoVerificacaoNfseMunicipal = null;
+
+    /**
+     * Número da NF ou NFS não eletrônica, com 7 dígitos.
+     */
+    #[MapFrom('NFNFS.nNFS')]
+    public ?string $numeroNfNfs = null;
+
+    /**
+     * Modelo da NF ou NFS não eletrônica, com 15 dígitos.
+     */
+    #[MapFrom('NFNFS.modNFS')]
+    public ?string $modeloNfNfs = null;
+
+    /**
+     * Série da NF ou NFS não eletrônica.
+     */
+    #[MapFrom('NFNFS.serieNFS')]
+    public ?string $serieNfNfs = null;
+
+    /**
+     * Número do documento fiscal usado na dedução.
+     */
+    #[MapFrom('nDocFisc')]
+    public ?string $numeroDocumentoFiscal = null;
+
+    /**
+     * Número do documento não fiscal usado na dedução.
+     */
+    #[MapFrom('nDoc')]
+    public ?string $numeroDocumentoNaoFiscal = null;
+
+    /**
      * Tipo de dedução/redução.
      */
     #[MapFrom('tpDedRed'), CastWith(EnumCaster::class, enumType: TipoDeducaoReducao::class)]

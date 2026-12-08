@@ -11,8 +11,11 @@ use Spatie\DataTransferObject\Attributes\MapFrom;
  */
 class CancelamentoSubstituicaoData extends Dto
 {
+    /** Literal exato do enum xDesc em TE105102 (tiposEventos_v1.01.xsd). */
+    public const DESCRICAO_XML = 'Cancelamento de NFS-e por Substituição';
+
     /**
-     * Descrição do Evento: "Cancelamento de NFS-e por Substituicao"
+     * Descrição do Evento: {@see self::DESCRICAO_XML}
      */
     #[MapFrom('xDesc')]
     public ?string $descricao = null;

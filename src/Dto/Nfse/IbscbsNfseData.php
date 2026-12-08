@@ -39,6 +39,13 @@ class IbscbsNfseData extends Dto
     public ?float $valorCalculadoReembolso = null;
 
     /**
+     * Valor da receita bruta para optantes do Simples Nacional (NT 009/2026).
+     * Base de apuração dos tributos do SN.
+     */
+    #[MapFrom('valores.vReceitaBrutaSN')]
+    public ?float $valorReceitaBrutaSn = null;
+
+    /**
      * Alíquota da UF para IBS da localidade de incidência.
      */
     #[MapFrom('valores.uf.pIBSUF')]
@@ -235,4 +242,28 @@ class IbscbsNfseData extends Dto
      */
     #[MapFrom('totCIBS.gTribCompraGov.vCBS')]
     public ?float $valorCompraGovCbs = null;
+
+    /**
+     * Alíquota do IBS total para optantes do Simples Nacional (gTribSN, NT 009/2026).
+     */
+    #[MapFrom('totCIBS.gTribSN.pIBSSN')]
+    public ?float $aliquotaIbsSn = null;
+
+    /**
+     * Valor do IBS para optantes do Simples Nacional (gTribSN, NT 009/2026).
+     */
+    #[MapFrom('totCIBS.gTribSN.vIBSSN')]
+    public ?float $valorIbsSn = null;
+
+    /**
+     * Alíquota da CBS para optantes do Simples Nacional (gTribSN, NT 009/2026).
+     */
+    #[MapFrom('totCIBS.gTribSN.pCBSSN')]
+    public ?float $aliquotaCbsSn = null;
+
+    /**
+     * Valor da CBS para optantes do Simples Nacional (gTribSN, NT 009/2026).
+     */
+    #[MapFrom('totCIBS.gTribSN.vCBSSN')]
+    public ?float $valorCbsSn = null;
 }

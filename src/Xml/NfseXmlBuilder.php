@@ -140,6 +140,7 @@ class NfseXmlBuilder
         $valores = $this->dom->createElement('valores');
         $this->appendElement($valores, 'vBC', $this->formatValue($data->baseCalculo));
         $this->appendElement($valores, 'vCalcReeRepRes', $this->formatValue($data->valorCalculadoReembolso));
+        $this->appendElement($valores, 'vReceitaBrutaSN', $this->formatValue($data->valorReceitaBrutaSn));
 
         $uf = $this->dom->createElement('uf');
         $this->appendElement($uf, 'pIBSUF', $this->formatValue($data->aliquotaIbsUf));
@@ -219,6 +220,16 @@ class NfseXmlBuilder
             $this->appendElement($gTribCompraGov, 'pCBS', $this->formatValue($data->aliquotaCompraGovCbs));
             $this->appendElement($gTribCompraGov, 'vCBS', $this->formatValue($data->valorCompraGovCbs));
             $totCIBS->appendChild($gTribCompraGov);
+        }
+
+        // pCBSSN e vCBSSN são obrigatórios no grupo; a presença de vCBSSN indica o grupo.
+        if ($data->valorCbsSn !== null) {
+            $gTribSN = $this->dom->createElement('gTribSN');
+            $this->appendElement($gTribSN, 'pIBSSN', $this->formatValue($data->aliquotaIbsSn));
+            $this->appendElement($gTribSN, 'vIBSSN', $this->formatValue($data->valorIbsSn));
+            $this->appendElement($gTribSN, 'pCBSSN', $this->formatValue($data->aliquotaCbsSn));
+            $this->appendElement($gTribSN, 'vCBSSN', $this->formatValue($data->valorCbsSn));
+            $totCIBS->appendChild($gTribSN);
         }
 
         $ibscbs->appendChild($totCIBS);

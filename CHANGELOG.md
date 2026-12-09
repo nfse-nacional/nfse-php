@@ -4,6 +4,10 @@ All notable changes to `nfse-php` will be documented in this file.
 
 ## [Unreleased]
 
+### Correções
+
+- Constante `DESCRICAO_XML` em `CancelamentoData` e `CancelamentoSubstituicaoData` com o literal exato do XSD; `EventosXmlBuilder` usa o default quando `descricao` estiver vazia (corrige rejeição SEFIN E1235 no evento 105102).
+
 ### Schema da DPS
 
 A montagem da DPS escolhe o pacote pela data de lançamento do ambiente. `references/schemas/20260209` é o leiaute vigente em produção até 06/12/2026. `references/schemas/20261020` entra na homologação em 20/10/2026. `references/schemas/20261124` entra na homologação em 24/11/2026 e na produção em 07/12/2026. Os três permanecem.

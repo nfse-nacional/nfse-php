@@ -119,7 +119,10 @@ class EventosXmlBuilder
     private function appendCancelamento(DOMElement $parent, string $tag, CancelamentoData $data): void
     {
         $evento = $this->dom->createElement($tag);
-        $this->appendElement($evento, 'xDesc', $data->descricao);
+        $descricao = $data->descricao !== null && $data->descricao !== ''
+            ? $data->descricao
+            : CancelamentoData::DESCRICAO_XML;
+        $this->appendElement($evento, 'xDesc', $descricao);
         $this->appendElement($evento, 'cMotivo', $data->codigoMotivo);
         $this->appendElement($evento, 'xMotivo', $data->motivo);
         $parent->appendChild($evento);
@@ -128,7 +131,10 @@ class EventosXmlBuilder
     private function appendCancelamentoSubstituicao(DOMElement $parent, CancelamentoSubstituicaoData $data): void
     {
         $evento = $this->dom->createElement('e105102');
-        $this->appendElement($evento, 'xDesc', $data->descricao);
+        $descricao = $data->descricao !== null && $data->descricao !== ''
+            ? $data->descricao
+            : CancelamentoSubstituicaoData::DESCRICAO_XML;
+        $this->appendElement($evento, 'xDesc', $descricao);
         $this->appendElement($evento, 'cMotivo', $data->codigoMotivo);
         $this->appendElement($evento, 'xMotivo', $data->descricaoMotivo);
         $this->appendElement($evento, 'chSubstituta', $data->chaveNfseSubstituta);

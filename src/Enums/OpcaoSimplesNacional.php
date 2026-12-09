@@ -25,6 +25,12 @@ enum OpcaoSimplesNacional: string
     case MeEpp = '3';
 
     /**
+     * Optante Pendente (NT 009/2026): opção pelo Simples Nacional ainda
+     * pendente de regularização/julgamento.
+     */
+    case Pendente = '4';
+
+    /**
      * Get description for the enum case
      */
     public function getDescription(): string
@@ -33,6 +39,7 @@ enum OpcaoSimplesNacional: string
             self::NaoOptante => 'Não Optante',
             self::Mei => 'Optante - Microempreendedor Individual (MEI)',
             self::MeEpp => 'Optante - Microempresa ou Empresa de Pequeno Porte (ME/EPP)',
+            self::Pendente => 'Optante Pendente',
         };
     }
 

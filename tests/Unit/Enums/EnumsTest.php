@@ -281,3 +281,10 @@ describe('TipoDetalhamentoCobrancaCondominio', function () {
             ->and(TipoDetalhamentoCobrancaCondominio::Outro->label())->toBe('Outro');
     });
 });
+
+describe('OpcaoSimplesNacional', function () {
+    it('accepts Optante Pendente from NT 009', function () {
+        expect(\Nfse\Enums\OpcaoSimplesNacional::from('4'))->toBe(\Nfse\Enums\OpcaoSimplesNacional::Pendente)
+            ->and(\Nfse\Enums\OpcaoSimplesNacional::Pendente->label())->toBe('Optante Pendente');
+    });
+});

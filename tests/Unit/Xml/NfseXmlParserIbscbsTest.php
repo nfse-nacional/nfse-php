@@ -116,3 +116,42 @@ it('keeps the ibscbs group null when the nfse does not carry it', function () {
 
     expect((new NfseXmlParser)->parse($xml)->infNfse->ibscbs)->toBeNull();
 });
+
+function nfseXmlComIbscbsSimplesNacional(): string
+{
+    $xml = str_replace(
+        '<vCalcReeRepRes>50.00</vCalcReeRepRes>',
+        '<vCalcReeRepRes>50.00</vCalcReeRepRes><vReceitaBrutaSN>950.00</vReceitaBrutaSN>',
+        nfseXmlComIbscbs()
+    );
+
+    return str_replace(
+        '</totCIBS>',
+        '<gTribSN><pIBSSN>0.10</pIBSSN><vIBSSN>0.95</vIBSSN><pCBSSN>0.90</pCBSSN><vCBSSN>8.55</vCBSSN></gTribSN></totCIBS>',
+        $xml
+    );
+}
+
+it('parses vReceitaBrutaSN and the gTribSN group of NT 009', function () {
+    $ibscbs = (new NfseXmlParser)->parse(nfseXmlComIbscbsSimplesNacional())->infNfse->ibscbs;
+
+    expect($ibscbs->valorReceitaBrutaSn)->toBe(950.0)
+        ->and($ibscbs->aliquotaIbsSn)->toBe(0.1)
+        ->and($ibscbs->valorIbsSn)->toBe(0.95)
+        ->and($ibscbs->aliquotaCbsSn)->toBe(0.9)
+        ->and($ibscbs->valorCbsSn)->toBe(8.55);
+});
+
+it('serializes vReceitaBrutaSN and gTribSN back in layout order', function () {
+    $nfse = (new NfseXmlParser)->parse(nfseXmlComIbscbsSimplesNacional());
+    $xml = (new NfseXmlBuilder)->build($nfse);
+
+    expect($xml)->toContain('<vCalcReeRepRes>50.00</vCalcReeRepRes><vReceitaBrutaSN>950.00</vReceitaBrutaSN><uf>')
+        ->and($xml)->toContain('<gTribSN><pIBSSN>0.10</pIBSSN><vIBSSN>0.95</vIBSSN><pCBSSN>0.90</pCBSSN><vCBSSN>8.55</vCBSSN></gTribSN></totCIBS>');
+});
+
+it('does not emit gTribSN when the nfse does not carry it', function () {
+    $xml = (new NfseXmlBuilder)->build((new NfseXmlParser)->parse(nfseXmlComIbscbs()));
+
+    expect($xml)->not()->toContain('gTribSN')->and($xml)->not()->toContain('vReceitaBrutaSN');
+});

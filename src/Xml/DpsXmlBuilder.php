@@ -8,6 +8,7 @@ use Nfse\Dto\Nfse\CondominioData;
 use Nfse\Dto\Nfse\DocumentoAjusteBaseCalculoData;
 use Nfse\Dto\Nfse\DpsData;
 use Nfse\Dto\Nfse\EnderecoData;
+use Nfse\Dto\Nfse\FornecedorData;
 use Nfse\Dto\Nfse\IbscbsData;
 use Nfse\Dto\Nfse\ImovelData;
 use Nfse\Dto\Nfse\InfDpsData;
@@ -383,6 +384,7 @@ class DpsXmlBuilder
                     $this->appendElement($doc, 'dtEmiDoc', $docData->dataEmissaoDocumento);
                     $this->appendElement($doc, 'vDedutivelRedutivel', $docData->valorDedutivelRedutivel !== null ? number_format($docData->valorDedutivelRedutivel, 2, '.', '') : null);
                     $this->appendElement($doc, 'vDeducaoReducao', $docData->valorDeducaoReducao !== null ? number_format($docData->valorDeducaoReducao, 2, '.', '') : null);
+                    $this->anexarFornecedor($doc, $docData->fornecedor);
                     $documentos->appendChild($doc);
                 }
                 $vDedRed->appendChild($documentos);
@@ -768,24 +770,34 @@ class DpsXmlBuilder
             $doc->appendChild($outro);
         }
 
-        if ($data->fornecedor) {
-            $fornec = $this->dom->createElement('fornec');
-            $this->appendElement($fornec, 'CNPJ', $data->fornecedor->cnpj);
-            $this->appendElement($fornec, 'CPF', $data->fornecedor->cpf);
-            $this->appendElement($fornec, 'NIF', $data->fornecedor->nif);
-            $this->appendElement($fornec, 'cNaoNIF', $data->fornecedor->codigoNaoNif);
-            $this->appendElement($fornec, 'CAEPF', $data->fornecedor->caepf);
-            $this->appendElement($fornec, 'IM', $data->fornecedor->inscricaoMunicipal);
-            $this->appendElement($fornec, 'xNome', $data->fornecedor->nome);
-            if ($data->fornecedor->endereco) {
-                $this->buildEndereco($fornec, $data->fornecedor->endereco);
-            }
-            $this->appendElement($fornec, 'fone', $data->fornecedor->telefone);
-            $this->appendElement($fornec, 'email', $data->fornecedor->email);
-            $doc->appendChild($fornec);
-        }
+        $this->anexarFornecedor($doc, $data->fornecedor);
 
         return $doc;
+    }
+
+    /**
+     * Fornecedor do documento. Os dados saem da pessoa escolhida na tela.
+     */
+    private function anexarFornecedor(DOMElement $doc, ?FornecedorData $fornecedor): void
+    {
+        if (!$fornecedor) {
+            return;
+        }
+
+        $fornec = $this->dom->createElement('fornec');
+        $this->appendElement($fornec, 'CNPJ', $fornecedor->cnpj);
+        $this->appendElement($fornec, 'CPF', $fornecedor->cpf);
+        $this->appendElement($fornec, 'NIF', $fornecedor->nif);
+        $this->appendElement($fornec, 'cNaoNIF', $fornecedor->codigoNaoNif);
+        $this->appendElement($fornec, 'CAEPF', $fornecedor->caepf);
+        $this->appendElement($fornec, 'IM', $fornecedor->inscricaoMunicipal);
+        $this->appendElement($fornec, 'xNome', $fornecedor->nome);
+        if ($fornecedor->endereco) {
+            $this->buildEndereco($fornec, $fornecedor->endereco);
+        }
+        $this->appendElement($fornec, 'fone', $fornecedor->telefone);
+        $this->appendElement($fornec, 'email', $fornecedor->email);
+        $doc->appendChild($fornec);
     }
 
     private function buildDocumentoReembolso(DOMElement $parent, ReembolsoDocumentoData $data): void

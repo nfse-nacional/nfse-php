@@ -134,6 +134,32 @@ it('grava a NFS-e municipal antiga no documento de dedução', function () {
         ->and(validarContraSchema($xml, 'DPS_v1.01.xsd', '20260209'))->toBeTrue();
 });
 
+it('grava o fornecedor no documento de dedução', function () {
+    $xml = xmlDeducao20260209([
+        'chNFSe' => '12345678901234567890123456789012345678901234567890',
+        'tpDedRed' => '2',
+        'dtEmiDoc' => '2026-02-01',
+        'vDedutivelRedutivel' => 40.00,
+        'vDeducaoReducao' => 20.00,
+        'fornec' => [
+            'CNPJ' => '99888777000155',
+            'xNome' => 'Fornecedor Silva',
+            'end' => [
+                'endNac' => [
+                    'cMun' => '3550308',
+                    'CEP' => '01310100',
+                ],
+                'xLgr' => 'Avenida Paulista',
+                'nro' => '1000',
+                'xBairro' => 'Bela Vista',
+            ],
+        ],
+    ], '1006');
+
+    expect($xml)->toContain('<fornec><CNPJ>99888777000155</CNPJ><xNome>Fornecedor Silva</xNome><end><endNac><cMun>3550308</cMun><CEP>01310100</CEP></endNac><xLgr>Avenida Paulista</xLgr><nro>1000</nro><xBairro>Bela Vista</xBairro></end></fornec>')
+        ->and(validarContraSchema($xml, 'DPS_v1.01.xsd', '20260209'))->toBeTrue();
+});
+
 function xmlDeducao20260209(array $documento, string $numero): string
 {
     $dps = new DpsData([

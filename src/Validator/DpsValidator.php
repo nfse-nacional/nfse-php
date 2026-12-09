@@ -175,7 +175,7 @@ class DpsValidator
     private function validateSchema20261124(InfDpsData $infDps, array &$errors): void
     {
         $indicador = $infDps->indicadorDestinatario ?? $infDps->ibscbs?->indicadorDestinatario;
-        if ($indicador === null) {
+        if ($indicador === null && $infDps->tipoAmbiente === TipoAmbiente::Homologacao) {
             $errors[] = 'O indicador de destinatário é obrigatório no schema 20261124.';
         }
 

@@ -6,7 +6,7 @@ All notable changes to `nfse-php` will be documented in this file.
 
 ### Leiaute 1.02 (NT 009)
 
-Novo pacote `references/schemas/20261208`, cópia do `esquemas-xsd-v1.02-20261208.zip` oficial. Na homologação, ele é o padrão por data a partir de 08/12/2026. Na produção, o padrão segue `20261124`, porque o endpoint atual recusa a 1.02; quem usa os endpoints v2 informa o pacote na chamada (`emitir($dps, '20261208')`, `new DpsXmlBuilder('20261208')`, `validate($dps, '20261208')`).
+Novo pacote `references/schemas/20261208`, cópia do `esquemas-xsd-v1.02-20261208.zip` oficial. Na homologação, ele é o padrão por data a partir de 08/12/2026. Na produção, o padrão segue `20260209`, porque o endpoint atual recusa os pacotes novos; quem usa os endpoints v2 informa o pacote na chamada (`emitir($dps, '20261208')`, `new DpsXmlBuilder('20261208')`, `validate($dps, '20261208')`).
 
 - Cada entrada de `SchemaDps::LANCAMENTOS` traz, além da data e do pacote, os valores de `versao` aceitos pelo `TVerNFSe` do pacote.
 - `SchemaDps::estrutura()`, `SchemaDps::versoesDps()` e `SchemaDps::versaoDpsPadrao()` dizem qual estrutura de DPS o pacote segue e quais valores de `versao` o `TVerNFSe` do pacote aceita.
@@ -16,7 +16,7 @@ Novo pacote `references/schemas/20261208`, cópia do `esquemas-xsd-v1.02-2026120
 
 ### Schema da DPS
 
-A montagem da DPS escolhe o pacote pela data de lançamento do ambiente. `references/schemas/20260209` é o leiaute vigente em produção até 06/12/2026. `references/schemas/20261020` entra na homologação em 20/10/2026. `references/schemas/20261124` entra na homologação em 24/11/2026 e na produção em 07/12/2026. `references/schemas/20261208` entra na homologação em 08/12/2026. Todos permanecem.
+A montagem da DPS escolhe o pacote pela data de lançamento do ambiente. `references/schemas/20260209` é o padrão de produção até a transição para os endpoints v2; em produção, `20261124` e `20261208` só valem quando informados na chamada. `references/schemas/20261020` entra na homologação em 20/10/2026. `references/schemas/20261124` entra na homologação em 24/11/2026. `references/schemas/20261208` entra na homologação em 08/12/2026. Todos permanecem.
 
 Sem versão na chamada, `SchemaDps` usa essa tabela. `validate()` segue o `tpAmb` da DPS. A versão informada em `emitir()`, no `DpsXmlBuilder` ou no `validate()` prevalece. No pacote `20260209`, a DPS grava `vDedRed` e `gReeRepRes`, com `finNFSe` dentro de `IBSCBS`.
 

@@ -12,12 +12,12 @@ it('escolhe o pacote pela data de lancamento do ambiente', function () {
     expect(SchemaDps::padrao(TipoAmbiente::Homologacao, new DateTimeImmutable('2026-10-21')))->toBe('20261020')
         ->and(SchemaDps::padrao(TipoAmbiente::Homologacao, new DateTimeImmutable('2026-11-28')))->toBe('20261124')
         ->and(SchemaDps::padrao(TipoAmbiente::Producao, new DateTimeImmutable('2026-11-27')))->toBe('20260209')
-        ->and(SchemaDps::padrao(TipoAmbiente::Producao, new DateTimeImmutable('2026-12-07')))->toBe('20261124')
+        ->and(SchemaDps::padrao(TipoAmbiente::Producao, new DateTimeImmutable('2026-12-07')))->toBe('20260209')
         ->and(SchemaDps::padrao(1, new DateTimeImmutable('2026-11-27')))->toBe('20260209')
         ->and(SchemaDps::padrao(2, new DateTimeImmutable('2026-11-28')))->toBe('20261124')
         ->and(SchemaDps::padrao(TipoAmbiente::Homologacao, new DateTimeImmutable('2026-12-07')))->toBe('20261124')
         ->and(SchemaDps::padrao(TipoAmbiente::Homologacao, new DateTimeImmutable('2026-12-08')))->toBe('20261208')
-        ->and(SchemaDps::padrao(TipoAmbiente::Producao, new DateTimeImmutable('2026-12-10')))->toBe('20261124');
+        ->and(SchemaDps::padrao(TipoAmbiente::Producao, new DateTimeImmutable('2026-12-10')))->toBe('20260209');
 
     expect(fn () => SchemaDps::padrao(9, new DateTimeImmutable('2026-11-27')))
         ->toThrow(InvalidArgumentException::class, 'Ambiente não encontrado: 9');

@@ -12,10 +12,10 @@ use Nfse\Enums\TipoAmbiente;
  * Pacote de esquemas da DPS. A lista de lançamentos escolhe a versão.
  * Sem versão na chamada, a lista do ambiente escolhe o pacote pela data.
  *
- * O pacote 20261208 (leiaute 1.02, NT 009) entra por data só na homologação:
- * a Sefin Nacional de produção só aceita a versão 1.02 nos endpoints v2, e os
- * endpoints atuais seguem na 1.01 durante a transição. Em produção, quem emite
- * na 1.02 informa o pacote na chamada.
+ * Produção segue no 20260209 até a transição para os endpoints v2: o endpoint
+ * atual da Sefin Nacional recusa os pacotes 20261124 e 20261208. Em produção,
+ * esses pacotes só valem quando informados na chamada. Na homologação, o
+ * 20261208 (leiaute 1.02, NT 009) entra por data em 08/12/2026.
  */
 final class SchemaDps
 {
@@ -29,7 +29,6 @@ final class SchemaDps
     private const LANCAMENTOS = [
         '1' => [
             ['09/02/2026', '20260209', ['1.00', '1.01'], '20260209'],
-            ['07/12/2026', '20261124', ['1.00', '1.01'], '20261124'],
         ],
         '2' => [
             ['20/10/2026', '20261020', ['1.00', '1.01'], '20261020'],

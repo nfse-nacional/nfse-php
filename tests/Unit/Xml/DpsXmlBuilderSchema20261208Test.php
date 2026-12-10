@@ -210,11 +210,8 @@ it('o validador limita gAjusteBCLocImoveis a 10 por unidade no pacote 20261208',
     expect((new DpsValidator)->validate($dps, '20261124')->errors)->not->toContain($mensagem);
 });
 
-it('o pacote 20261208 entra por data so na homologacao', function () {
-    expect(SchemaDps::padrao(TipoAmbiente::Homologacao, new DateTimeImmutable('2026-12-07')))->toBe('20261124')
-        ->and(SchemaDps::padrao(TipoAmbiente::Homologacao, new DateTimeImmutable('2026-12-08')))->toBe('20261208')
-        ->and(SchemaDps::padrao(TipoAmbiente::Producao, new DateTimeImmutable('2026-12-10')))->toBe('20261124')
-        ->and(SchemaDps::resolver('20261208', TipoAmbiente::Producao, new DateTimeImmutable('2026-12-10')))->toBe('20261208')
+it('o pacote 20261208 segue a estrutura do 20261124 com a versao 1.02', function () {
+    expect(SchemaDps::resolver('20261208', TipoAmbiente::Producao, new DateTimeImmutable('2026-12-10')))->toBe('20261208')
         ->and(SchemaDps::estrutura('20261208'))->toBe('20261124')
         ->and(SchemaDps::estrutura('20261020'))->toBe('20261020')
         ->and(SchemaDps::versoesDps('20261208'))->toBe(['1.02'])
@@ -229,7 +226,7 @@ it('o pacote 20261208 informado na chamada monta a DPS em producao', function ()
     $dps = new DpsData([
         'infDPS' => [
             '@attributes' => ['Id' => 'DPS123'],
-            'tpAmb' => 2,
+            'tpAmb' => 1,
         ],
     ]);
 

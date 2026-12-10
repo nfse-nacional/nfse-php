@@ -165,8 +165,8 @@ use Nfse\Support\IdGenerator;
 // Gerar ID único para a DPS
 $idDps = IdGenerator::generateDpsId('12345678000199', '3550308', '1', '1001');
 
+// Sem '@attributes' => ['versao' => ...], o DpsXmlBuilder grava a versão padrão do pacote.
 $dps = new DpsData([
-    '@attributes' => ['versao' => '1.00'],
     'infDPS' => [
         '@attributes' => ['Id' => $idDps],
         'tpAmb' => 2,                // 1-Produção, 2-Homologação

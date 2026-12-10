@@ -16,7 +16,7 @@ Novo pacote `references/schemas/20261208`, cópia do `esquemas-xsd-v1.02-2026120
 
 ### Schema da DPS
 
-A montagem da DPS escolhe o pacote pela data de lançamento do ambiente. `references/schemas/20260209` é o leiaute vigente em produção até 06/12/2026. `references/schemas/20261020` entra na homologação em 20/10/2026. `references/schemas/20261124` entra na homologação em 24/11/2026 e na produção em 07/12/2026. Os três permanecem.
+A montagem da DPS escolhe o pacote pela data de lançamento do ambiente. `references/schemas/20260209` é o leiaute vigente em produção até 06/12/2026. `references/schemas/20261020` entra na homologação em 20/10/2026. `references/schemas/20261124` entra na homologação em 24/11/2026 e na produção em 07/12/2026. `references/schemas/20261208` entra na homologação em 08/12/2026. Todos permanecem.
 
 Sem versão na chamada, `SchemaDps` usa essa tabela. `validate()` segue o `tpAmb` da DPS. A versão informada em `emitir()`, no `DpsXmlBuilder` ou no `validate()` prevalece. No pacote `20260209`, a DPS grava `vDedRed` e `gReeRepRes`, com `finNFSe` dentro de `IBSCBS`.
 

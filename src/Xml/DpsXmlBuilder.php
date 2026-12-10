@@ -594,8 +594,8 @@ class DpsXmlBuilder
                 ? number_format($desconto->valorDesconto, 2, '.', '')
                 : null;
             $this->appendElement($gDesconto, 'tpDesconto', $desconto->tipoDesconto);
-            // No pacote 20261208 (NT 009 v1.02, item 2.19) xTpDesconto vem antes de vDesconto.
-            if ($this->schema === '20261208') {
+            // A partir do pacote 20261208 (NT 009 v1.02, item 2.19) xTpDesconto vem antes de vDesconto.
+            if ($this->schema >= '20261208') {
                 $this->appendElement($gDesconto, 'xTpDesconto', $desconto->descricaoTipoDesconto);
                 $this->appendElement($gDesconto, 'vDesconto', $valorDesconto);
             } else {

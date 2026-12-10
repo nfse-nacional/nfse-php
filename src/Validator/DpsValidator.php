@@ -37,7 +37,7 @@ class DpsValidator
         if ($estrutura === '20261124') {
             $this->validateSchema20261124($infDps, $errors);
         }
-        if ($schemaResolvido === '20261208') {
+        if ($schemaResolvido >= '20261208') {
             $this->validateSchema20261208($infDps, $errors);
         }
 
@@ -238,7 +238,7 @@ class DpsValidator
     }
 
     /**
-     * Regras do pacote 20261208 (leiaute 1.02) que o 20261124 não tem.
+     * Regras do leiaute 1.02 (pacote 20261208 em diante) que o 20261124 não tem.
      */
     private function validateSchema20261208(InfDpsData $infDps, array &$errors): void
     {

@@ -59,7 +59,10 @@
         },
         "audit": {
             "ignore": {
-                "PKSA-z3gr-8qht-p93v": "*"
+                "PKSA-z3gr-8qht-p93v": "*",
+                "PKSA-4m8w-st5d-6d84": "nesbot/carbon apenas em require-dev via illuminate/support",
+                "PKSA-f7y1-63y2-26n7": "nesbot/carbon apenas em require-dev via illuminate/support",
+                "PKSA-csyb-yc4p-mnbs": "nesbot/carbon apenas em require-dev via illuminate/support"
             }
         },
         "sort-packages": true,

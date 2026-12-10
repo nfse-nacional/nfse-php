@@ -11,22 +11,29 @@ use Nfse\Enums\TipoAmbiente;
 /**
  * Pacote de esquemas da DPS. A lista de lançamentos escolhe a versão.
  * Sem versão na chamada, a lista do ambiente escolhe o pacote pela data.
+ *
+ * Produção segue no 20260209 até a transição para os endpoints v2: o endpoint
+ * atual da Sefin Nacional recusa os pacotes 20261124 e 20261208. Em produção,
+ * esses pacotes só valem quando informados na chamada. Na homologação, o
+ * 20261208 (leiaute 1.02, NT 009) entra por data em 08/12/2026.
  */
 final class SchemaDps
 {
     /**
-     * Data de lançamento e versão do pacote. A chave é o valor de TipoAmbiente.
+     * Data de lançamento, pacote, valores aceitos no atributo versao da DPS
+     * (TVerNFSe) e pacote cuja estrutura de DPS ele segue. O último valor da
+     * lista de versões é o padrão do pacote. A chave é o valor de TipoAmbiente.
      *
-     * @var array<string, list<array{0: string, 1: string}>>
+     * @var array<array-key, list<array{0: string, 1: string, 2: list<string>, 3: string}>>
      */
     private const LANCAMENTOS = [
         '1' => [
-            ['09/02/2026', '20260209'],
-            ['07/12/2026', '20261124'],
+            ['09/02/2026', '20260209', ['1.00', '1.01'], '20260209'],
         ],
         '2' => [
-            ['20/10/2026', '20261020'],
-            ['24/11/2026', '20261124'],
+            ['20/10/2026', '20261020', ['1.00', '1.01'], '20261020'],
+            ['24/11/2026', '20261124', ['1.00', '1.01'], '20261124'],
+            ['08/12/2026', '20261208', ['1.02'], '20261124'],
         ],
     ];
 
@@ -81,6 +88,35 @@ final class SchemaDps
         return $pasta;
     }
 
+    /**
+     * Pacote cuja estrutura de DPS o pacote informado segue. O 20261208 grava
+     * os mesmos grupos do 20261124; muda a versão e a ordem de gDesconto.
+     */
+    public static function estrutura(string $versao): string
+    {
+        return self::lancamento($versao)[3];
+    }
+
+    /**
+     * Valores aceitos no atributo versao da DPS pelo TVerNFSe do pacote.
+     *
+     * @return list<string>
+     */
+    public static function versoesDps(string $versao): array
+    {
+        return self::lancamento($versao)[2];
+    }
+
+    /**
+     * Versão gravada no atributo versao quando a DPS não informa uma.
+     */
+    public static function versaoDpsPadrao(string $versao): string
+    {
+        $versoes = self::versoesDps($versao);
+
+        return $versoes[count($versoes) - 1];
+    }
+
     private static function conhecida(string $versao): bool
     {
         foreach (self::LANCAMENTOS as $lista) {
@@ -92,5 +128,23 @@ final class SchemaDps
         }
 
         return false;
+    }
+
+    /**
+     * Primeiro lançamento do pacote em LANCAMENTOS.
+     *
+     * @return array{0: string, 1: string, 2: list<string>, 3: string}
+     */
+    private static function lancamento(string $versao): array
+    {
+        foreach (self::LANCAMENTOS as $lista) {
+            foreach ($lista as $lancamento) {
+                if ($lancamento[1] === $versao) {
+                    return $lancamento;
+                }
+            }
+        }
+
+        throw new InvalidArgumentException('Schema não encontrado: '.$versao);
     }
 }

@@ -30,9 +30,15 @@ class DpsXmlBuilder
 
     private string $schema;
 
+    /**
+     * Pacote cuja estrutura de DPS o pacote escolhido segue (SchemaDps::estrutura).
+     */
+    private string $estrutura;
+
     public function __construct(?string $schema = null)
     {
         $this->schema = SchemaDps::resolver($schema, TipoAmbiente::Producao);
+        $this->estrutura = SchemaDps::estrutura($this->schema);
     }
 
     public function build(DpsData $dps): string
@@ -42,7 +48,10 @@ class DpsXmlBuilder
         $this->dom->encoding = 'UTF-8';
 
         $root = $this->dom->createElementNS('http://www.sped.fazenda.gov.br/nfse', 'DPS');
-        $root->setAttribute('versao', (string) $dps->versao);
+        $versao = $dps->versao === null || $dps->versao === ''
+            ? SchemaDps::versaoDpsPadrao($this->schema)
+            : $dps->versao;
+        $root->setAttribute('versao', $versao);
         $this->dom->appendChild($root);
 
         $infDps = $this->dom->createElement('infDPS');
@@ -66,7 +75,7 @@ class DpsXmlBuilder
         $this->appendElement($parent, 'dCompet', $data->dataCompetencia);
         $this->appendElement($parent, 'tpEmit', $data->tipoEmitente);
         $this->appendElement($parent, 'cMotivoEmisTI', $data->motivoEmissaoTomadorIntermediario);
-        if ($this->schema !== '20260209') {
+        if ($this->estrutura !== '20260209') {
             $this->appendElement($parent, 'finNFSe', $data->finalidadeNfse);
         }
         $this->appendElement($parent, 'chNFSeRej', $data->chaveNfseRejeitada);
@@ -88,7 +97,7 @@ class DpsXmlBuilder
             $this->buildTomador($parent, $data->tomador);
         }
 
-        if ($this->schema === '20261124') {
+        if ($this->estrutura === '20261124') {
             $this->appendElement($parent, 'indDest', $data->indicadorDestinatario ?? $data->ibscbs?->indicadorDestinatario);
             $destinatario = $data->destinatario ?? $data->ibscbs?->destinatario;
             if ($destinatario) {
@@ -233,12 +242,12 @@ class DpsXmlBuilder
             $cServ = $this->dom->createElement('cServ');
             $this->appendElement($cServ, 'cTribNac', $data->codigoServico->codigoTributacaoNacional);
             $this->appendElement($cServ, 'cTribMun', $data->codigoServico->codigoTributacaoMunicipal);
-            if ($this->schema === '20260209') {
+            if ($this->estrutura === '20260209') {
                 $this->appendElement($cServ, 'xDescServ', $data->codigoServico->descricaoServico);
             }
             $this->appendElement($cServ, 'cNBS', $data->codigoServico->codigoNbs);
             $this->appendElement($cServ, 'cIntContrib', $data->codigoServico->codigoInternoContribuinte);
-            if ($this->schema !== '20260209') {
+            if ($this->estrutura !== '20260209') {
                 $this->appendElement($cServ, 'xDescServ', $data->codigoServico->descricaoServico);
             }
             $serv->appendChild($cServ);
@@ -249,7 +258,7 @@ class DpsXmlBuilder
             $this->appendElement($comExt, 'mdPrestacao', $data->comercioExterior->modoPrestacao);
             $this->appendElement($comExt, 'vincPrest', $data->comercioExterior->vinculoPrestacao);
             $this->appendElement($comExt, 'tpMoeda', $data->comercioExterior->tipoMoeda);
-            if ($this->schema === '20261124') {
+            if ($this->estrutura === '20261124') {
                 $this->appendElement($comExt, 'nFatura', $data->comercioExterior->numeroFatura);
                 $this->appendElement(
                     $comExt,
@@ -271,7 +280,7 @@ class DpsXmlBuilder
             $this->appendElement($comExt, 'mecAFComexP', $data->comercioExterior->mecanismoApoioComexPrestador);
             $this->appendElement($comExt, 'mecAFComexT', $data->comercioExterior->mecanismoApoioComexTomador);
             $this->appendElement($comExt, 'movTempBens', $data->comercioExterior->movimentacaoTemporariaBens);
-            if ($this->schema === '20261124') {
+            if ($this->estrutura === '20261124') {
                 $this->appendElement($comExt, 'nDUIMP', $data->comercioExterior->numeroDuimp);
                 $this->appendElement($comExt, 'nDUE', $data->comercioExterior->numeroDue);
             } else {
@@ -279,7 +288,7 @@ class DpsXmlBuilder
                 $this->appendElement($comExt, 'nRE', $data->comercioExterior->numeroRegistroExportacao);
             }
             $this->appendElement($comExt, 'mdic', $data->comercioExterior->mdic);
-            if ($this->schema === '20261124') {
+            if ($this->estrutura === '20261124') {
                 $this->appendElement($comExt, 'nContCambio', $data->comercioExterior->numeroContratoCambio);
             }
             $serv->appendChild($comExt);
@@ -303,7 +312,7 @@ class DpsXmlBuilder
             $this->appendElement($atvEvento, 'xNome', $data->atividadeEvento->nome);
             $this->appendElement($atvEvento, 'dtIni', $data->atividadeEvento->dataInicio);
             $this->appendElement($atvEvento, 'dtFim', $data->atividadeEvento->dataFim);
-            if ($this->schema === '20261124') {
+            if ($this->estrutura === '20261124') {
                 $this->appendElement($atvEvento, 'cMun', $data->atividadeEvento->codigoMunicipio);
             }
             if ($data->atividadeEvento->idAtividadeEvento) {
@@ -352,7 +361,7 @@ class DpsXmlBuilder
             $valores->appendChild($vDescCondIncond);
         }
 
-        if ($this->schema === '20260209' && $data->deducaoReducao) {
+        if ($this->estrutura === '20260209' && $data->deducaoReducao) {
             $vDedRed = $this->dom->createElement('vDedRed');
 
             if ($data->deducaoReducao->documentos) {
@@ -397,7 +406,7 @@ class DpsXmlBuilder
             $valores->appendChild($vDedRed);
         }
 
-        if ($this->schema !== '20260209' && $data->ajusteBaseCalculo) {
+        if ($this->estrutura !== '20260209' && $data->ajusteBaseCalculo) {
             $vAjusteBc = $this->dom->createElement('vAjusteBC');
             if ($data->ajusteBaseCalculo->percentualAjusteBaseCalculoIssqn !== null) {
                 $this->appendElement($vAjusteBc, 'pAjusteBCISSQN', number_format($data->ajusteBaseCalculo->percentualAjusteBaseCalculoIssqn, 2, '.', ''));
@@ -413,7 +422,7 @@ class DpsXmlBuilder
                 $vAjusteBc->appendChild($documentos);
             }
 
-            if ($this->schema === '20261124' && $data->ajusteBaseCalculo->valorAjusteBaseCalculoIbscbsComercioExterior !== null) {
+            if ($this->estrutura === '20261124' && $data->ajusteBaseCalculo->valorAjusteBaseCalculoIbscbsComercioExterior !== null) {
                 $this->appendElement(
                     $vAjusteBc,
                     'vAjusteBCIBSCBSComExt',
@@ -581,15 +590,18 @@ class DpsXmlBuilder
 
         foreach ($data->descontos ?? [] as $desconto) {
             $gDesconto = $this->dom->createElement('gDesconto');
+            $valorDesconto = $desconto->valorDesconto !== null
+                ? number_format($desconto->valorDesconto, 2, '.', '')
+                : null;
             $this->appendElement($gDesconto, 'tpDesconto', $desconto->tipoDesconto);
-            $this->appendElement(
-                $gDesconto,
-                'vDesconto',
-                $desconto->valorDesconto !== null
-                    ? number_format($desconto->valorDesconto, 2, '.', '')
-                    : null
-            );
-            $this->appendElement($gDesconto, 'xTpDesconto', $desconto->descricaoTipoDesconto);
+            // A partir do pacote 20261208 (NT 009 v1.02, item 2.19) xTpDesconto vem antes de vDesconto.
+            if ($this->schema >= '20261208') {
+                $this->appendElement($gDesconto, 'xTpDesconto', $desconto->descricaoTipoDesconto);
+                $this->appendElement($gDesconto, 'vDesconto', $valorDesconto);
+            } else {
+                $this->appendElement($gDesconto, 'vDesconto', $valorDesconto);
+                $this->appendElement($gDesconto, 'xTpDesconto', $desconto->descricaoTipoDesconto);
+            }
             $condominios->appendChild($gDesconto);
         }
 
@@ -600,7 +612,7 @@ class DpsXmlBuilder
     {
         $ibscbs = $this->dom->createElement('IBSCBS');
 
-        if ($this->schema === '20260209') {
+        if ($this->estrutura === '20260209') {
             $this->appendElement($ibscbs, 'finNFSe', $data->finalidadeNfse ?? $finalidadeInfDps);
         }
 
@@ -617,7 +629,7 @@ class DpsXmlBuilder
         }
 
         $this->appendElement($ibscbs, 'tpEnteGov', $data->tipoEnteGovernamental);
-        if ($this->schema !== '20261124') {
+        if ($this->estrutura !== '20261124') {
             $this->appendElement($ibscbs, 'indDest', $data->indicadorDestinatario ?? $indicadorInfDps);
             if ($data->destinatario) {
                 $this->buildDestinatario($ibscbs, $data->destinatario);
@@ -628,7 +640,7 @@ class DpsXmlBuilder
             $ibscbs->appendChild($this->buildImovel($data->imovel));
         }
 
-        if ($this->schema !== '20260209' && $data->bensMoveis) {
+        if ($this->estrutura !== '20260209' && $data->bensMoveis) {
             foreach ($data->bensMoveis as $bemMovel) {
                 $bensMoveis = $this->dom->createElement('bensMoveis');
                 $this->appendElement($bensMoveis, 'cNCMBemMovel', $bemMovel->codigoNcmBemMovel);
@@ -638,13 +650,13 @@ class DpsXmlBuilder
             }
         }
 
-        if ($this->schema === '20261124' && $data->condominios) {
+        if ($this->estrutura === '20261124' && $data->condominios) {
             $ibscbs->appendChild($this->buildCondominios($data->condominios));
         }
 
         $valores = $this->dom->createElement('valores');
 
-        if ($this->schema === '20260209' && $data->documentosReembolso) {
+        if ($this->estrutura === '20260209' && $data->documentosReembolso) {
             $gReeRepRes = $this->dom->createElement('gReeRepRes');
             foreach ($data->documentosReembolso as $documento) {
                 $this->buildDocumentoReembolso($gReeRepRes, $documento);
@@ -654,11 +666,11 @@ class DpsXmlBuilder
 
         $trib = $this->dom->createElement('trib');
         $gIbscbs = $this->dom->createElement('gIBSCBS');
-        $destinoCst = $this->schema === '20260209' ? $gIbscbs : $trib;
+        $destinoCst = $this->estrutura === '20260209' ? $gIbscbs : $trib;
         $this->appendElement($destinoCst, 'CST', $data->cst);
         $this->appendElement($destinoCst, 'cClassTrib', $data->codigoClassificacaoTributaria);
 
-        $temGrupo = $this->schema === '20260209'
+        $temGrupo = $this->estrutura === '20260209'
             || $data->codigoCreditoPresumido !== null
             || $data->cstTributacaoRegular !== null
             || $data->percentualDiferimentoUf !== null

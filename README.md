@@ -129,9 +129,9 @@ No leiaute da DPS de 20/10/2026, `CST` e `cClassTrib` do IBS e da CBS saíram de
 
 ## Schema da DPS
 
-Os pacotes ficam em `references/schemas/20260209`, `references/schemas/20261020` e `references/schemas/20261124`. Os três permanecem. Um pacote futuro entra como nova pasta, sem apagar os anteriores.
+Os pacotes ficam em `references/schemas/20260209`, `references/schemas/20261020`, `references/schemas/20261124` e `references/schemas/20261208`. Todos permanecem. Um pacote futuro entra como nova pasta, sem apagar os anteriores.
 
-Sem versão na chamada, `emitir($dps)` olha a data de hoje no ambiente. Produção usa `20260209` até 06/12/2026 e `20261124` a partir de 07/12/2026. Homologação usa `20261020` a partir de 20/10/2026 e `20261124` a partir de 24/11/2026. A versão informada na chamada prevalece sobre a data.
+Sem versão na chamada, `emitir($dps)` olha a data de hoje no ambiente. Produção usa `20260209` até a transição para os endpoints v2; nela, `20261124` e `20261208` só valem quando informados na chamada. Homologação usa `20261020` a partir de 20/10/2026, `20261124` a partir de 24/11/2026 e `20261208` a partir de 08/12/2026. A versão informada na chamada prevalece sobre a data.
 
 ```php
 $nfse->contribuinte()->emitir($dps, '20261124');
@@ -140,6 +140,19 @@ $nfse->contribuinte()->emitir($dps, '20261124');
 No pacote `20261124`, `indDest` fica em `infDPS`, logo depois de `toma`, e sai de `IBSCBS` junto com `dest`. O campo é obrigatório mesmo sem o grupo IBS/CBS. O ambiente (`tpAmb` e a URL) continua separado da pasta do schema.
 
 No mesmo pacote, o grupo opcional `condominios` entra em `IBSCBS`, depois de `bensMoveis`, para atividade de condomínio do subitem 99.05.
+
+### Leiaute 1.02 (NT 009)
+
+O pacote `references/schemas/20261208` é o leiaute 1.02 da NT 009 (`esquemas-xsd-v1.02-20261208.zip`, publicado em 08/12/2026 no portal da NFS-e). Na homologação, ele é o padrão por data a partir de 08/12/2026. Na produção, o padrão segue `20260209`; quem emite na 1.02 pelos endpoints v2 informa o pacote na chamada.
+
+```php
+$nfse->contribuinte()->emitir($dps, '20261208');
+(new DpsValidator)->validate($dps, '20261208');
+```
+
+Nesse pacote o atributo `versao` da DPS só aceita `1.02`. Se a DPS não traz `versao`, o `DpsXmlBuilder` grava a versão padrão do pacote (`1.02` no `20261208`, `1.01` nos anteriores). A DPS segue a estrutura do `20261124`; a única diferença na montagem é a ordem de `gDesconto` em `condominios`, com `xTpDesconto` antes de `vDesconto`.
+
+Em produção, a Sefin Nacional só recebe a versão 1.02 nos endpoints v2 (`https://sefin.nfse.gov.br/v2`), e os endpoints atuais continuam na 1.01 durante a transição. Em produção restrita, o endpoint atual já recusa a 1.01.
 
 ## 📝 Exemplo de DPS (Declaração de Prestação de Serviço)
 
@@ -152,8 +165,8 @@ use Nfse\Support\IdGenerator;
 // Gerar ID único para a DPS
 $idDps = IdGenerator::generateDpsId('12345678000199', '3550308', '1', '1001');
 
+// Sem '@attributes' => ['versao' => ...], o DpsXmlBuilder grava a versão padrão do pacote.
 $dps = new DpsData([
-    '@attributes' => ['versao' => '1.00'],
     'infDPS' => [
         '@attributes' => ['Id' => $idDps],
         'tpAmb' => 2,                // 1-Produção, 2-Homologação

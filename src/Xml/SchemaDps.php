@@ -12,40 +12,30 @@ use Nfse\Enums\TipoAmbiente;
  * Pacote de esquemas da DPS. A lista de lançamentos escolhe a versão.
  * Sem versão na chamada, a lista do ambiente escolhe o pacote pela data.
  *
- * O pacote 20261208 (leiaute 1.02, NT 009) fica fora da escolha por data:
- * a Sefin Nacional de produção só aceita a versão 1.02 nos endpoints v2,
- * e os endpoints atuais seguem na 1.01 durante a transição. Quem emite na
- * 1.02 informa o pacote na chamada.
+ * O pacote 20261208 (leiaute 1.02, NT 009) entra por data só na homologação:
+ * a Sefin Nacional de produção só aceita a versão 1.02 nos endpoints v2, e os
+ * endpoints atuais seguem na 1.01 durante a transição. Em produção, quem emite
+ * na 1.02 informa o pacote na chamada.
  */
 final class SchemaDps
 {
     /**
-     * Data de lançamento e versão do pacote. A chave é o valor de TipoAmbiente.
+     * Data de lançamento, pacote e valores aceitos no atributo versao da DPS
+     * (TVerNFSe). O último valor da lista é o padrão do pacote. A chave é o
+     * valor de TipoAmbiente.
      *
-     * @var array<string, list<array{0: string, 1: string}>>
+     * @var array<array-key, list<array{0: string, 1: string, 2: list<string>}>>
      */
     private const LANCAMENTOS = [
         '1' => [
-            ['09/02/2026', '20260209'],
-            ['07/12/2026', '20261124'],
+            ['09/02/2026', '20260209', ['1.00', '1.01']],
+            ['07/12/2026', '20261124', ['1.00', '1.01']],
         ],
         '2' => [
-            ['20/10/2026', '20261020'],
-            ['24/11/2026', '20261124'],
+            ['20/10/2026', '20261020', ['1.00', '1.01']],
+            ['24/11/2026', '20261124', ['1.00', '1.01']],
+            ['08/12/2026', '20261208', ['1.02']],
         ],
-    ];
-
-    /**
-     * Pacotes conhecidos: estrutura da DPS que o pacote segue e valores aceitos
-     * no atributo versao (TVerNFSe). O último valor é o padrão do pacote.
-     *
-     * @var array<array-key, array{estrutura: string, versoes: list<string>}>
-     */
-    private const PACOTES = [
-        '20260209' => ['estrutura' => '20260209', 'versoes' => ['1.00', '1.01']],
-        '20261020' => ['estrutura' => '20261020', 'versoes' => ['1.00', '1.01']],
-        '20261124' => ['estrutura' => '20261124', 'versoes' => ['1.00', '1.01']],
-        '20261208' => ['estrutura' => '20261124', 'versoes' => ['1.02']],
     ];
 
     public static function padrao(mixed $ambiente, ?DateTimeInterface $data = null): string
@@ -100,8 +90,9 @@ final class SchemaDps
     }
 
     /**
-     * Pacote cuja estrutura de DPS o pacote informado segue. O 20261208 grava
-     * os mesmos grupos do 20261124; muda a versão e a ordem de gDesconto.
+     * Pacote cuja estrutura de DPS o pacote informado segue. A partir do
+     * 20261124 os grupos da DPS são os mesmos; o 20261208 muda a versão e a
+     * ordem de gDesconto.
      */
     public static function estrutura(string $versao): string
     {
@@ -109,7 +100,7 @@ final class SchemaDps
             throw new InvalidArgumentException('Schema não encontrado: '.$versao);
         }
 
-        return self::PACOTES[$versao]['estrutura'];
+        return $versao >= '20261124' ? '20261124' : $versao;
     }
 
     /**
@@ -119,11 +110,15 @@ final class SchemaDps
      */
     public static function versoesDps(string $versao): array
     {
-        if (! self::conhecida($versao)) {
-            throw new InvalidArgumentException('Schema não encontrado: '.$versao);
+        foreach (self::LANCAMENTOS as $lista) {
+            foreach ($lista as [, $pacote, $versoes]) {
+                if ($pacote === $versao) {
+                    return $versoes;
+                }
+            }
         }
 
-        return self::PACOTES[$versao]['versoes'];
+        throw new InvalidArgumentException('Schema não encontrado: '.$versao);
     }
 
     /**
@@ -138,6 +133,14 @@ final class SchemaDps
 
     private static function conhecida(string $versao): bool
     {
-        return isset(self::PACOTES[$versao]);
+        foreach (self::LANCAMENTOS as $lista) {
+            foreach ($lista as [, $pacote]) {
+                if ($pacote === $versao) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 }

@@ -33,7 +33,7 @@ it('validates a valid DPS', function () {
     ]);
 
     $validator = new DpsValidator;
-    $result = $validator->validate($dps);
+    $result = $validator->validate($dps, '20261124');
 
     expect($result->isValid)->toBeTrue();
     expect($result->errors)->toBeEmpty();
@@ -380,7 +380,7 @@ it('validates DPS with valid discount values', function () {
     ]);
 
     $validator = new DpsValidator;
-    $result = $validator->validate($dps);
+    $result = $validator->validate($dps, '20261124');
 
     expect($result->isValid)->toBeTrue();
     expect($result->errors)->toBeEmpty();
@@ -489,7 +489,7 @@ it('validates DPS with construction service and obra information', function () {
     ]);
 
     $validator = new DpsValidator;
-    $result = $validator->validate($dps);
+    $result = $validator->validate($dps, '20261124');
 
     expect($result->isValid)->toBeTrue();
     expect($result->errors)->toBeEmpty();
@@ -514,7 +514,7 @@ it('rejects a DPS with a missing versao attribute', function () {
         ],
     ]);
 
-    $result = (new DpsValidator)->validate($dps);
+    $result = (new DpsValidator)->validate($dps, '20261124');
 
     expect($result->isValid)->toBeFalse()
         ->and($result->errors)->toContain('O atributo versao da DPS é obrigatório (1.00 ou 1.01).');
@@ -540,7 +540,7 @@ it('rejects a DPS with an invalid versao attribute', function () {
         ],
     ]);
 
-    $result = (new DpsValidator)->validate($dps);
+    $result = (new DpsValidator)->validate($dps, '20261124');
 
     expect($result->isValid)->toBeFalse()
         ->and($result->errors)->toContain('A versão da DPS deve ser 1.00 ou 1.01 conforme o schema (TVerNFSe).');

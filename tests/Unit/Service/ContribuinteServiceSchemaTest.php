@@ -136,9 +136,9 @@ it('usa o schema do ambiente quando a versao nao e informada', function () {
     $producao = xmlDaEmissao(TipoAmbiente::Producao);
 
     expect(str_contains($homologacao, '</toma><indDest>'))
-        ->toBe(SchemaDps::padrao(TipoAmbiente::Homologacao) === '20261124')
+        ->toBe(SchemaDps::estrutura(SchemaDps::padrao(TipoAmbiente::Homologacao)) === '20261124')
         ->and(str_contains($producao, '</toma><indDest>'))
-        ->toBe(SchemaDps::padrao(TipoAmbiente::Producao) === '20261124');
+        ->toBe(SchemaDps::estrutura(SchemaDps::padrao(TipoAmbiente::Producao)) === '20261124');
 });
 
 it('prevalece a versao informada sobre o ambiente', function () {

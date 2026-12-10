@@ -6,8 +6,9 @@ All notable changes to `nfse-php` will be documented in this file.
 
 ### Leiaute 1.02 (NT 009)
 
-Novo pacote `references/schemas/20261208`, cópia do `esquemas-xsd-v1.02-20261208.zip` oficial. Ele só vale quando informado na chamada (`emitir($dps, '20261208')`, `new DpsXmlBuilder('20261208')`, `validate($dps, '20261208')`); a escolha por data não muda.
+Novo pacote `references/schemas/20261208`, cópia do `esquemas-xsd-v1.02-20261208.zip` oficial. Na homologação, ele é o padrão por data a partir de 08/12/2026. Na produção, o padrão segue `20261124`, porque o endpoint atual recusa a 1.02; quem usa os endpoints v2 informa o pacote na chamada (`emitir($dps, '20261208')`, `new DpsXmlBuilder('20261208')`, `validate($dps, '20261208')`).
 
+- Cada entrada de `SchemaDps::LANCAMENTOS` traz, além da data e do pacote, os valores de `versao` aceitos pelo `TVerNFSe` do pacote.
 - `SchemaDps::estrutura()`, `SchemaDps::versoesDps()` e `SchemaDps::versaoDpsPadrao()` dizem qual estrutura de DPS o pacote segue e quais valores de `versao` o `TVerNFSe` do pacote aceita.
 - O `DpsValidator` aceita `1.02` só no `20261208`, que por sua vez recusa `1.00` e `1.01`. No mesmo pacote, cada `gUnidImob` admite até 10 `gAjusteBCLocImoveis`.
 - Sem `versao` na DPS, o `DpsXmlBuilder` grava a versão padrão do pacote.

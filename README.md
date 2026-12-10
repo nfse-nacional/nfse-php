@@ -131,7 +131,7 @@ No leiaute da DPS de 20/10/2026, `CST` e `cClassTrib` do IBS e da CBS saíram de
 
 Os pacotes ficam em `references/schemas/20260209`, `references/schemas/20261020`, `references/schemas/20261124` e `references/schemas/20261208`. Todos permanecem. Um pacote futuro entra como nova pasta, sem apagar os anteriores.
 
-Sem versão na chamada, `emitir($dps)` olha a data de hoje no ambiente. Produção usa `20260209` até 06/12/2026 e `20261124` a partir de 07/12/2026. Homologação usa `20261020` a partir de 20/10/2026 e `20261124` a partir de 24/11/2026. A versão informada na chamada prevalece sobre a data.
+Sem versão na chamada, `emitir($dps)` olha a data de hoje no ambiente. Produção usa `20260209` até 06/12/2026 e `20261124` a partir de 07/12/2026. Homologação usa `20261020` a partir de 20/10/2026, `20261124` a partir de 24/11/2026 e `20261208` a partir de 08/12/2026. A versão informada na chamada prevalece sobre a data.
 
 ```php
 $nfse->contribuinte()->emitir($dps, '20261124');
@@ -143,7 +143,7 @@ No mesmo pacote, o grupo opcional `condominios` entra em `IBSCBS`, depois de `be
 
 ### Leiaute 1.02 (NT 009)
 
-O pacote `references/schemas/20261208` é o leiaute 1.02 da NT 009 (`esquemas-xsd-v1.02-20261208.zip`, publicado em 08/12/2026 no portal da NFS-e). Ele não entra na escolha por data: informe o pacote na chamada.
+O pacote `references/schemas/20261208` é o leiaute 1.02 da NT 009 (`esquemas-xsd-v1.02-20261208.zip`, publicado em 08/12/2026 no portal da NFS-e). Na homologação, ele é o padrão por data a partir de 08/12/2026. Na produção, o padrão segue `20261124`; quem emite na 1.02 pelos endpoints v2 informa o pacote na chamada.
 
 ```php
 $nfse->contribuinte()->emitir($dps, '20261208');

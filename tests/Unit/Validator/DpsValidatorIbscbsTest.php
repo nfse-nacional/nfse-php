@@ -38,7 +38,7 @@ function validarDpsComIbscbs(array $ibscbs, array $sobrescritas = []): array
     return (new DpsValidator)->validate(new DpsData([
         '@attributes' => ['versao' => '1.01'],
         'infDPS' => $infDps,
-    ]))->errors;
+    ]), '20261124')->errors;
 }
 
 function ibscbsValido(array $sobrescritas = []): array

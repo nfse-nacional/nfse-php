@@ -163,33 +163,39 @@ use Nfse\Dto\Nfse\DpsData;
 use Nfse\Support\IdGenerator;
 
 // Gerar ID único para a DPS
-$idDps = IdGenerator::generateDpsId('12345678000199', '3550308', '1', '1001');
+$idDps = IdGenerator::generateDpsId('11222333000181', '3550308', '1', '1001');
 
 // Sem '@attributes' => ['versao' => ...], o DpsXmlBuilder grava a versão padrão do pacote.
 $dps = new DpsData([
     'infDPS' => [
         '@attributes' => ['Id' => $idDps],
         'tpAmb' => 2,                // 1-Produção, 2-Homologação
-        'dhEmi' => date('Y-m-d\TH:i:s'),
+        'dhEmi' => date('Y-m-d\TH:i:sP'),
         'verAplic' => '1.0.0',
         'serie' => '1',
         'nDPS' => '1001',
         'dCompet' => date('Y-m-d'),
         'tpEmit' => 1,               // 1-Prestador
+        'finNFSe' => '0',            // 0-NFS-e regular
         'cLocEmi' => '3550308',      // Código IBGE Município
         'prest' => [
-            'CNPJ' => '12345678000199'
+            'CNPJ' => '11222333000181',
+            'regTrib' => [
+                'opSimpNac' => 1,   // 1-Não optante do Simples Nacional
+                'regEspTrib' => 0,  // 0-Nenhum
+            ]
         ],
         'toma' => [
-            'CPF' => '11122233344',
+            'CPF' => '12345678909',
             'xNome' => 'Cliente Exemplo'
         ],
+        'indDest' => 0,          // 0-O destinatário é o próprio tomador
         'serv' => [
             'locPrest' => [
                 'cLocPrestacao' => '3550308'
             ],
             'cServ' => [
-                'cTribNac' => '01.01',  // Código Tributação Nacional
+                'cTribNac' => '010101', // Código Tributação Nacional
                 'xDescServ' => 'Desenvolvimento de Software'
             ]
         ],
@@ -201,8 +207,11 @@ $dps = new DpsData([
             'trib' => [
                 'tribMun' => [
                     'tribISSQN' => 1,    // 1-Tributável
-                    'tpRetISSQN' => 2,   // 1-Retido, 2-Não Retido
+                    'tpRetISSQN' => 1,   // 1-Não retido, 2-Retido pelo tomador, 3-Retido pelo intermediário
                     'pAliq' => 5.00
+                ],
+                'totTrib' => [
+                    'indTotTrib' => 0    // 0-Não informar o total de tributos
                 ]
             ]
         ]

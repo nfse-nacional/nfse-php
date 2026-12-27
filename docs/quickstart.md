@@ -64,30 +64,38 @@ use Nfse\Dto\Nfse\DpsData;
 use Nfse\Support\IdGenerator;
 
 // 1. Gere o ID único
-$id = IdGenerator::generateDpsId('CNPJ_TRESTADOR', 'COD_MUN', 'SERIE', 'NUMERO');
+// Os mesmos CNPJ, município, série e número informados na DPS abaixo
+$id = IdGenerator::generateDpsId('11222333000181', '3550308', '1', '1001');
 
-// 2. Crie o objeto DPS
+// 2. Crie o objeto DPS. Sem o atributo versao, a biblioteca grava a versão padrão do schema.
 $dps = new DpsData([
-    '@attributes' => ['versao' => '1.00'],
     'infDPS' => [
         '@attributes' => ['Id' => $id],
         'tpAmb' => 2,
-        'dhEmi' => date('Y-m-d\TH:i:s'),
+        'dhEmi' => date('Y-m-d\TH:i:sP'),
         'verAplic' => 'App 1.0',
         'serie' => '1',
         'nDPS' => '1001',
         'dCompet' => date('Y-m-d'),
         'tpEmit' => 1,
+        'finNFSe' => '0', // 0-NFS-e regular
         'cLocEmi' => '3550308', // São Paulo
-        'prest' => ['CNPJ' => '12345678000199'],
+        'prest' => [
+            'CNPJ' => '11222333000181',
+            'regTrib' => [
+                'opSimpNac' => 1,   // 1-Não optante do Simples Nacional
+                'regEspTrib' => 0,  // 0-Nenhum
+            ]
+        ],
         'toma' => [
-            'CPF' => '11122233344',
+            'CPF' => '12345678909',
             'xNome' => 'Tomador de Exemplo'
         ],
+        'indDest' => 0,          // 0-O destinatário é o próprio tomador
         'serv' => [
             'locPrest' => ['cLocPrestacao' => '3550308'],
             'cServ' => [
-                'cTribNac' => '01.01',
+                'cTribNac' => '010101',
                 'xDescServ' => 'Descrição do Serviço'
             ]
         ],
@@ -99,8 +107,11 @@ $dps = new DpsData([
             'trib' => [
                 'tribMun' => [
                     'tribISSQN' => 1,
-                    'tpRetISSQN' => 2, // Sem retenção
+                    'tpRetISSQN' => 1, // Não retido
                     'pAliq' => 5.00
+                ],
+                'totTrib' => [
+                    'indTotTrib' => 0    // 0-Não informar o total de tributos
                 ]
             ]
         ]
@@ -115,3 +126,5 @@ try {
     echo "Erro: " . $e->getMessage();
 }
 ```
+
+O CNPJ e o CPF do exemplo são fictícios, mas têm dígitos verificadores válidos: troque o CNPJ de `prest` pelo da sua empresa. Se precisar de outro CPF de teste para o tomador, há o `Nfse\Support\CpfCnpjGenerator` da própria biblioteca ou um [gerador de CPF online](https://codigoaoponto.com/ferramentas/gerador-de-cpf).
